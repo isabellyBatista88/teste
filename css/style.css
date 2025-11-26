@@ -1,10 +1,29 @@
-body{
-
+body {
     background-color: blueviolet;
-
+    animation: flash-bg 1s infinite alternate;
 }
 
 p {
     font-size: 130px;
     color: aqua;
+    text-shadow: 0 0 20px cyan, 0 0 40px white, 0 0 60px cyan;
+    animation: spin 3s linear infinite, flash-text 0.5s infinite alternate;
+}
+
+/* Piscar o fundo */
+@keyframes flash-bg {
+    0% { background-color: blueviolet; }
+    100% { background-color: deeppink; }
+}
+
+/* Girar o texto */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Piscar a cor do texto */
+@keyframes flash-text {
+    0% { color: aqua; text-shadow: 0 0 20px cyan; }
+    100% { color: yellow; text-shadow: 0 0 40px white; }
 }
